@@ -3,7 +3,7 @@ import './BookForm.css'
 import booksData from '../../data/books.json'
 import  createBookWithID  from "../../utils/createBookWithID"
 import { useDispatch } from 'react-redux'
-import { addBook } from '../../redux/books/actionCreators'
+import { addBook } from '../../redux/slices/booksSlice'
 
 
 
