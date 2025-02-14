@@ -31,7 +31,8 @@ const filterSlice = createSlice({
             return initialState
         }
     }
-})
+})//hello
+
 
 export const {setTitleFilter, setAuthorFilter, setOnlyFavoriteFilter, resetFilters} = filterSlice.actions
 
