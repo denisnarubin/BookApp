@@ -56,7 +56,7 @@ const BookList = () => {
                     {filteredBooks.map((book, i) => (
                         <li key = {book.id}>
                             <div className = "book-info">
-                                {++i}. {highLightMatch(book.title, titleFilter)} by{' '} <strong>{highLightMatch(book.author, authorFilter)}</strong>
+                                {++i}. {highLightMatch(book.title, titleFilter)} by{' '} <strong>{highLightMatch(book.author, authorFilter)}</strong> ({book.source})
                             </div>
                             <div className = "book-actions">
                                 <span onClick = {()=> handleToggleFavorite(book.id)}>

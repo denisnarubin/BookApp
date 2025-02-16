@@ -17,7 +17,7 @@ const BookForm = () => {
         const randomBook = booksData[randomIndex]
 
 
-        dispatch(addBook(createBookWithID(randomBook)))
+        dispatch(addBook(createBookWithID(randomBook, 'random')))
     }
 
 
@@ -29,7 +29,7 @@ const BookForm = () => {
             
            
 
-            dispatch(addBook(createBookWithID({ title, author })))
+            dispatch(addBook(createBookWithID({ title, author }, 'manual' )))
 
             setTitle('')
             setAuthor('')
@@ -41,7 +41,7 @@ const BookForm = () => {
         try {
             const res = await axios.get('http://localhost:5000/random-book')
         if(res.data && res.data.title && res.data.author){ // or if(res?.data?.title && res?.data?.author)
-            dispatch(addBook(createBookWithID(res.data)))
+            dispatch(addBook(createBookWithID(res.data, "API")))
         }
         } catch (error) {
             console.log('Error fetching random book')
