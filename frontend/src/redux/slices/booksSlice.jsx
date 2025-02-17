@@ -1,5 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit"
-
+import  axios  from 'axios'
+import createBookWithID from "../../utils/createBookWithID"
 
 const initialState = []
 
@@ -34,6 +35,17 @@ const booksSlice = createSlice({
 
 
 export const { addBook, deleteBook, toggleFavorite } = booksSlice.actions
+
+export const thunkFunction = async(dispatch, getState) => {
+    try {
+        const res = await axios.get('http://localhost:5000/random-book')
+    if(res.data && res.data.title && res.data.author){ // or if(res?.data?.title && res?.data?.author)
+        dispatch(addBook(createBookWithID(res.data, "API")))
+    }
+    } catch (error) {
+        console.log('Error fetching random book')
+    }
+}
 
 export const selectBooks = (state) => state.books;
 
