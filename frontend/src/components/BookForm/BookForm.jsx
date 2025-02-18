@@ -3,7 +3,7 @@ import './BookForm.css'
 import booksData from '../../data/books.json'
 import  createBookWithID  from "../../utils/createBookWithID"
 import { useDispatch } from 'react-redux'
-import { addBook, thunkFunction } from '../../redux/slices/booksSlice'
+import { addBook, fetchBook } from '../../redux/slices/booksSlice'
 
 
 
@@ -40,7 +40,7 @@ const BookForm = () => {
     
 
     const hanldeAddRandomBookByAPI = () => {
-        dispatch(thunkFunction)
+        dispatch(fetchBook())
         
     }
 
