@@ -41,7 +41,7 @@ const BookForm = () => {
     
 
     const hanldeAddRandomBookByAPI = () => {
-        dispatch(fetchBook())
+        dispatch(fetchBook('http://localhost:5000/random-book'))
         
     }
 
