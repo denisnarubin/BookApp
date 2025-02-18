@@ -4,7 +4,7 @@ import booksData from '../../data/books.json'
 import  createBookWithID  from "../../utils/createBookWithID"
 import { useDispatch } from 'react-redux'
 import { addBook, fetchBook } from '../../redux/slices/booksSlice'
-
+import { setError } from '../../redux/slices/errorSlice'
 
 
 const BookForm = () => {
@@ -33,8 +33,9 @@ const BookForm = () => {
 
             setTitle('')
             setAuthor('')
+        }else{
+            dispatch(setError("Вы не заполнили поля ввода"))
         }
-
     }
 
     
