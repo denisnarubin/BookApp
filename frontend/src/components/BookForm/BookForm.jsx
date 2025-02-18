@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import './BookForm.css'
 import booksData from '../../data/books.json'
+import { FaSpinner } from 'react-icons/fa'
 import  createBookWithID  from "../../utils/createBookWithID"
 import { useDispatch } from 'react-redux'
 import { addBook, fetchBook } from '../../redux/slices/booksSlice'
@@ -10,6 +11,7 @@ import { setError } from '../../redux/slices/errorSlice'
 const BookForm = () => {
     const [title, setTitle] = useState('')
     const [author, setAuthor] = useState('')
+    const [isLoading, setIsLoading] = useState(false)
     const dispatch = useDispatch()
 
     const handleAddRandomBook = () => {
@@ -40,8 +42,14 @@ const BookForm = () => {
 
     
 
-    const hanldeAddRandomBookByAPI = () => {
-        dispatch(fetchBook('http://localhost:5000/random-book'))
+    const hanldeAddRandomBookByAPI = async () => {
+        try {
+            setIsLoading(true)
+            await dispatch(fetchBook('http://localhost:5000/random-book-delayed'))
+        } finally {
+            setIsLoading(false)
+        }
+        
         
     }
 
@@ -59,7 +67,12 @@ const BookForm = () => {
                 </div>
                 <button type = "submit">Add Book</button>
                 <button type = "button" onClick = {handleAddRandomBook}>Add Random</button>
-                <button type = "button" onClick = {hanldeAddRandomBookByAPI}>Add Random by API</button>
+                <button type = "button" onClick = {hanldeAddRandomBookByAPI} disabled = {isLoading}>{isLoading ? (
+                        <>
+                            <sapn>Loading Book...</sapn>
+                            <FaSpinner className = "spinner" />
+                        </>
+                    ) : 'Add Random via API'}</button>
             </form>               
         </div>
     )
